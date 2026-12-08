@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malleatic"
+version = "0.0.1"
+description = "Modular, hackable Triton kernels and data-agnostic trainers for fast LLM fine-tuning."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Malleatic Contributors" }
+]
+keywords = ["llm", "triton", "pytorch", "fine-tuning", "kernels", "qlora"]
+dependencies = [
+    "torch>=2.4.0",
+    "transformers>=4.45.0",
+    "datasets>=3.0.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+kernels = [
+    "triton>=3.0.0",
+    "liger-kernel>=0.4.0",
+    "torchao>=0.6.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
